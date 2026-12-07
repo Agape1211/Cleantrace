@@ -1,0 +1,3 @@
+import { PublicHeader } from "@/components/public-header";
+import { PublicFooter } from "@/components/public-footer";
+export default function TermsPage(){return <div><PublicHeader /><main className="mx-auto min-h-[70vh] max-w-4xl px-5 py-16 lg:px-8"><h1 className="text-4xl font-bold text-[#07111f]">Terms of use</h1><p className="mt-6 text-slate-600">CleanTrace provides assistance for organizing authorized content protection requests. It does not guarantee removal and does not submit complaints to third parties unless the customer has explicitly authorized the applicable action.</p><p className="mt-4 text-slate-600">Generated documents are not guaranteed legal advice and should receive review appropriate to the claim and jurisdiction.</p></main><PublicFooter /></div>}

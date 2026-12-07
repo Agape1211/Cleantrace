@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #07111f;
+  --navy-soft: #0d1b2d;
+  --cyan: #39c6d8;
+  --cyan-soft: #dff8fa;
+  --ink: #111827;
+  --muted: #64748b;
+  --line: #dfe7ed;
+  --surface: #f5f8fa;
+}
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--cyan-soft);
+  color: var(--navy);
+}
