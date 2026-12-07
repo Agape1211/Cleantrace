@@ -60,3 +60,4 @@ npm run build
 Public: `/`, `/about`, `/how-it-works`, `/services`, `/pricing`, `/privacy`, `/terms`, `/contact`, `/login`, `/register`, `/forgot-password`
 
 Customer: `/dashboard`, `/dashboard/cases`, `/dashboard/cases/new`, `/dashboard/discoveries`, `/dashboard/protected-assets`, `/dashboard/provenance`, `/dashboard/monitoring`, `/dashboard/notifications`
+# Cleantrace
