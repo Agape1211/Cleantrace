@@ -17,6 +17,7 @@ type MediaKind = "image" | "video";
 
 type MediaMetadata = {
   kind: MediaKind;
+  fingerprint: string;
   capturedAt?: string;
   camera?: string;
   latitude?: number;
@@ -79,7 +80,13 @@ function formatDuration(seconds: number | undefined): string | undefined {
   return `${minutes}:${String(totalSeconds % 60).padStart(2, "0")}`;
 }
 
-async function readVideoMetadata(file: File): Promise<MediaMetadata> {
+async function sha256Fingerprint(file: File): Promise<string> {
+  const bytes = await file.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function readVideoMetadata(file: File, fingerprint: string): Promise<MediaMetadata> {
   const source = URL.createObjectURL(file);
   try {
     return await new Promise((resolve, reject) => {
@@ -87,6 +94,7 @@ async function readVideoMetadata(file: File): Promise<MediaMetadata> {
       video.preload = "metadata";
       video.onloadedmetadata = () => resolve({
         kind: "video",
+        fingerprint,
         width: video.videoWidth || undefined,
         height: video.videoHeight || undefined,
         duration: Number.isFinite(video.duration) ? video.duration : undefined,
@@ -100,7 +108,7 @@ async function readVideoMetadata(file: File): Promise<MediaMetadata> {
   }
 }
 
-async function readImageMetadata(file: File): Promise<MediaMetadata> {
+async function readImageMetadata(file: File, fingerprint: string): Promise<MediaMetadata> {
   const tags: Record<string, unknown> = await exifr.parse(file, {
     exif: true,
     tiff: true,
@@ -116,6 +124,7 @@ async function readImageMetadata(file: File): Promise<MediaMetadata> {
 
   return {
     kind: "image",
+    fingerprint,
     capturedAt: textValue(tags.DateTimeOriginal)
       ?? textValue(tags.CreateDate)
       ?? textValue(tags.DateTimeDigitized),
@@ -191,7 +200,8 @@ export default function ProvenancePage() {
     setIsAnalyzing(true);
     clearResults();
     try {
-      setMetadata(kind === "image" ? await readImageMetadata(file) : await readVideoMetadata(file));
+      const fingerprint = await sha256Fingerprint(file);
+      setMetadata(kind === "image" ? await readImageMetadata(file, fingerprint) : await readVideoMetadata(file, fingerprint));
     } catch {
       setError("We couldn't read metadata from this file. It may use an unsupported format or contain damaged metadata.");
     } finally {
@@ -272,6 +282,7 @@ export default function ProvenancePage() {
           </div>
 
           <dl className="mt-4">
+            <MetadataRow icon={ShieldCheck} label="Exact SHA-256 fingerprint" value={metadata.fingerprint} />
             <MetadataRow icon={CalendarClock} label="Recorded date and time" value={metadata.kind === "image" ? metadata.capturedAt : undefined} />
             <MetadataRow icon={MapPin} label="GPS coordinates" value={metadata.kind === "image" ? location : undefined} />
             <MetadataRow icon={Camera} label="Camera make and model" value={metadata.kind === "image" ? metadata.camera : undefined} />
