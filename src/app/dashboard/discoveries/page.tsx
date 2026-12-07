@@ -10,6 +10,7 @@ const sourceEvidenceSchema = z.object({
   account_label: z.string().trim().max(120).optional().or(z.literal("")),
   observed_on: z.iso.date().optional().or(z.literal("")),
   notes: z.string().trim().max(2000).optional().or(z.literal("")),
+  ai_generated_suspected: z.literal("on").optional(),
   confirmation: z.literal("on"),
 });
 
@@ -123,6 +124,8 @@ export default async function DiscoveriesPage({
         account_label: parsed.data.account_label || null,
         observed_on: parsed.data.observed_on || null,
         notes: parsed.data.notes || null,
+        ai_generated_suspected: parsed.data.ai_generated_suspected === "on",
+        ai_generated_assessment: "user_reported_only",
         attribution_status: "unverified",
         submitted_by: "authenticated_user",
         recorded_at: new Date().toISOString(),
@@ -175,6 +178,7 @@ export default async function DiscoveriesPage({
           <label className="grid gap-2 text-sm font-semibold text-slate-700">Displayed public account name (optional)<input name="account_label" maxLength={120} className="h-10 rounded-md border border-slate-300 px-3" /><span className="font-normal text-slate-500">Record only what the page displays. This does not verify who controls the account.</span></label>
           <label className="grid gap-2 text-sm font-semibold text-slate-700">Date you observed this page (optional)<input name="observed_on" type="date" className="h-10 rounded-md border border-slate-300 px-3" /></label>
           <label className="grid gap-2 text-sm font-semibold text-slate-700">Factual notes (optional)<textarea name="notes" maxLength={2000} rows={3} placeholder="Describe the public page or platform report reference. Do not include intimate images or unnecessary sensitive details." className="rounded-md border border-slate-300 p-3" /></label>
+          <label className="flex gap-3 text-sm leading-6 text-slate-700"><input name="ai_generated_suspected" type="checkbox" className="mt-1" /><span>I suspect this content may be AI-generated or manipulated. This is my report only, not a CleanTrace detection or verified conclusion.</span></label>
           <label className="flex gap-3 text-sm leading-6 text-slate-700"><input name="confirmation" type="checkbox" required className="mt-1" /><span>I recorded what I observed. I understand this information does not identify or prove who uploaded or first published the content.</span></label>
           <button className="h-10 justify-self-start rounded-md bg-[#07111f] px-4 text-sm font-bold text-white">Save private evidence record</button>
         </form>
