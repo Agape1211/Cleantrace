@@ -46,8 +46,9 @@ export default async function ProtectedAssetsPage() {
     .order("created_at", { ascending: false });
 
   return <div>
-    <p className="text-sm font-semibold text-cyan-700">Evidence library</p>
-    <h1 className="mt-1 text-2xl font-bold text-[#07111f]">Protected assets</h1>
+    <p className="text-sm font-semibold text-cyan-700">Intimate Content Protection & Response</p>
+    <h1 className="mt-1 text-2xl font-bold text-[#07111f]">Protected references</h1>
+    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Register only content you are authorized to protect. Save the reference record and avoid unnecessarily retaining original intimate media.</p>
     <form action={registerAsset} className="mt-6 max-w-2xl rounded-lg border border-slate-200 bg-white p-6">
       <div className="grid gap-5">
         <label className="grid gap-2 text-sm font-semibold text-slate-700">Asset title<input name="title" required minLength={3} maxLength={120} className="h-11 rounded-md border border-slate-300 px-3" /></label>

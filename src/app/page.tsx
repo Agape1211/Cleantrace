@@ -4,10 +4,10 @@ import { PublicHeader } from "@/components/public-header";
 import { PublicFooter } from "@/components/public-footer";
 
 const capabilities = [
-  { icon: Radar, title: "Public content discovery", text: "Register public URLs and search terms for repeatable, authorized discovery." },
-  { icon: Fingerprint, title: "Candidate media matching", text: "Compare authorized references against discoverable copies with reviewable similarity signals." },
-  { icon: FileCheck2, title: "Removal assistance", text: "Organize evidence and prepare request drafts for explicit human authorization." },
-  { icon: BellRing, title: "Continuous monitoring", text: "Schedule rechecks and receive alerts for availability changes or reappearances." },
+  { icon: Fingerprint, title: "Protect", text: "Create reference records for authorized content while keeping the original media out of public view." },
+  { icon: Radar, title: "Detect", text: "Use supported public sources to find possible copies and document each reviewable candidate." },
+  { icon: FileCheck2, title: "Respond", text: "Organize evidence, prepare reporting drafts, and track legitimate platform responses." },
+  { icon: BellRing, title: "Monitor", text: "Schedule rechecks and receive notifications about availability changes or reappearances." },
 ];
 
 export default function Home() {
@@ -18,9 +18,9 @@ export default function Home() {
         <section className="relative overflow-hidden border-b border-slate-800 bg-[#07111f] text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1fr_0.85fr] lg:px-8 lg:py-24">
             <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-200"><ShieldCheck size={14} /> Privacy-first content protection</div>
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Take control of your digital footprint.</h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">Discover unwanted online content, identify potential unauthorized copies, manage legitimate removal requests, and monitor your digital presence from one secure platform.</p>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1.5 text-xs font-semibold text-cyan-200"><ShieldCheck size={14} /> Survivor-first digital protection</div>
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Protect dignity. Restore digital control.</h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">CleanTrace helps people respond to non-consensual intimate image and video abuse through privacy-preserving evidence, candidate review, reporting guidance, and continued monitoring.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link href="/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#39c6d8] px-5 text-sm font-bold text-[#07111f] hover:bg-[#67d7e5]">Start protecting your presence <ArrowRight size={16} /></Link>
                 <Link href="/how-it-works" className="inline-flex h-12 items-center justify-center rounded-md border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/10">Explore how it works</Link>
@@ -32,7 +32,7 @@ export default function Home() {
                 <div className="flex h-11 items-center justify-between border-b border-white/10 px-4"><div className="flex gap-1.5"><span className="size-2 rounded-full bg-slate-600" /><span className="size-2 rounded-full bg-slate-600" /><span className="size-2 rounded-full bg-slate-600" /></div><span className="text-[11px] font-medium text-slate-500">CleanTrace Console</span></div>
                 <div className="p-5">
                   <div className="grid grid-cols-3 gap-3">{[["Active cases", "3"], ["Discoveries", "12"], ["Monitoring", "8"]].map(([label, value]) => <div key={label} className="rounded-md border border-white/10 bg-white/[0.03] p-3"><p className="text-xl font-bold text-white">{value}</p><p className="mt-1 text-[10px] text-slate-400">{label}</p></div>)}</div>
-                  <div className="mt-4 rounded-md border border-white/10 bg-white/[0.03] p-4"><p className="text-xs font-semibold text-slate-200">Recent discoveries</p>{["Public website publication", "Social profile repost", "Video platform candidate"].map((item, index) => <div key={item} className="mt-3 flex items-center gap-3 border-t border-white/10 pt-3"><span className="grid size-7 place-items-center rounded bg-cyan-400/10 text-[10px] font-bold text-cyan-300">0{index + 1}</span><p className="text-xs text-slate-300">{item}</p></div>)}</div>
+                  <div className="mt-4 rounded-md border border-white/10 bg-white/[0.03] p-4"><p className="text-xs font-semibold text-slate-200">Recent case activity</p>{["Candidate source under review", "Platform report drafted", "Monitoring check completed"].map((item, index) => <div key={item} className="mt-3 flex items-center gap-3 border-t border-white/10 pt-3"><span className="grid size-7 place-items-center rounded bg-cyan-400/10 text-[10px] font-bold text-cyan-300">0{index + 1}</span><p className="text-xs text-slate-300">{item}</p></div>)}</div>
                 </div>
               </div>
             </div>

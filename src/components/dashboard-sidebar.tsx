@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, BriefcaseBusiness, Eye, FolderLock, LayoutDashboard, MapPin, Radio, ShieldCheck } from "lucide-react";
+import { Bell, BriefcaseBusiness, Eye, FolderLock, LayoutDashboard, MapPin, Radio, ShieldCheck, LifeBuoy } from "lucide-react";
 
 const links = [
   ["Overview", "/dashboard", LayoutDashboard],
@@ -9,6 +9,7 @@ const links = [
   ["Media provenance", "/dashboard/provenance", MapPin],
   ["Monitoring", "/dashboard/monitoring", Radio],
   ["Notifications", "/dashboard/notifications", Bell],
+  ["Support", "/contact", LifeBuoy],
 ];
 
 export function DashboardSidebar() {
